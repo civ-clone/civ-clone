@@ -2,14 +2,19 @@
 
 Open source, plugin-driven, Civilization clone, written in TypeScript.
 
-**Play online at [civ.one](https://civ.one).** You need the graphics from an
-original copy of Civilization (1991). Choose **Import assets** on the main menu
-(it moves to **Options** once they are in) and give it `TER257.PIC` and
-`SP257.PIC`, plus `SP299.PIC` for the improvement and Wonder icons and
-`ASOUND.CVL` for the music and sounds. To play on an isometric map, add
-`TERRAIN1.GIF`, `TERRAIN2.GIF`, `UNITS.GIF` and `CITIES.GIF` from Civilization
-II, and `ICONS.GIF` for its own yield icons. The files are read in your browser
-and kept in its storage; nothing is uploaded.
+**Play online at [civ.one](https://civ.one).** Nothing needs importing:
+civ.one comes with its own pixel art for square, isometric and hex maps, and
+draws a 3D map with code and freely licensed models. If you have an original
+copy of Civilization (1991), its art and music are an upgrade: choose
+**Options** on the main menu, then the **Art and sound** tab, and import
+`TER257.PIC` and `SP257.PIC`, plus `SP299.PIC` for the improvement and Wonder
+icons and `ASOUND.CVL` for the music and sounds. Civilization II's
+`TERRAIN1.GIF`, `TERRAIN2.GIF`, `UNITS.GIF` and `CITIES.GIF`, with `ICONS.GIF`
+and `PEOPLE.GIF`, draw the isometric map with its art. The files are read in
+your browser and kept in its storage; nothing is uploaded.
+
+**About the project:** the game's own **About** page, linked from its main
+menu, and [`HISTORY.md`](./HISTORY.md) for the whole story since 2016.
 
 ## Aims
 
@@ -30,11 +35,13 @@ package is:
 
 | Prefix | Roughly how many | What they hold |
 | ------ | ---------------- | -------------- |
-| `core-*` | 48 | The engine's abstract parts: players, cities, units, tiles, the registries that hold them, `Rule`s, the turn loop, saving and loading. No game content. |
-| `base-*` | 439 | One concrete thing or mechanism each: a unit type, a unit trait or action, a city improvement, a terrain, a wonder, a government, an AI strategy. |
+| `core-*` | 52 | The engine's abstract parts: players, cities, units, tiles, the registries that hold them, `Rule`s, the turn loop, saving and loading. No game content. |
+| `base-*` | 500 | One concrete thing or mechanism each: a unit type, a unit trait or action, a city improvement, a terrain, a wonder, a government, an AI strategy. |
 | `library-*` | 9 | Helpers several packages share, for units, cities, diplomacy, strategy, government, wonders, the world, science and civilizations. |
-| `civ1-*` | 28 | Civilization (1991) itself: its civilizations and leaders, science, government, happiness, trade, combat, barbarians, the game's ending, its asset extractor, and a royalty-free pixel-art tileset. `civ1-enhanced` holds the optional rules where a game can play differently from the original. |
-| `civ2-*` | 15 | Civilization II, under way: its rules, as they are being written, and the asset extractor behind the isometric map. Not yet playable. |
+| `civ1-*` | 29 | Civilization (1991) itself: its civilizations and leaders, science, government, happiness, trade, combat, barbarians, the game's ending, its asset extractor, and a royalty-free pixel-art tileset. `civ1-enhanced` holds the optional rules where a game can play differently from the original. |
+| `civ2-*` | 25 | Civilization II: its rules, offered as a game of their own, with optional Enhanced rules, and the asset extractor behind its isometric art. |
+| `plugin-*` | 7 | Add-ons a new game can tick, each a repository of several packages: Religion, Culture (borders), Natural Wonders, Promotions, Upgrades and Strategic resources, and `plugin-skeleton` to start a new one from. |
+| `models-*` | 4 | The units and Wonders of the 3D map, each set under its own licence and crediting every artist. |
 | `simple-*` | 4 | The default computer players (`simple-ai-client`, `simple-ai-strategy-client`), world generator and pathing. |
 | [`web-renderer`](https://github.com/civ-clone/web-renderer) | 1 | The game you play: the page, its interfaces and tilesets, and a Web Worker running the engine with everything above. |
 
@@ -71,11 +78,23 @@ colours, on random worlds of five sizes or Earth at three. Where this game can
 play differently from the original, the game setup lists each difference as an
 **Enhanced rule** to tick or leave as the original had it.
 
+Civilization II's rules are a game of their own beside it, with its units,
+improvements, Wonders, governments and diplomacy, and Enhanced rules of their
+own.
+
+**Add-ons** a new game can tick, under either game: Religion (pantheons,
+founded religions, beliefs and Great Prophets), Culture (borders that grow, and
+keep rivals' ships and landings out at peace), Natural Wonders, Promotions for
+units that win battles, Upgrades for old units, and Strategic resources.
+
 Around it:
 - a game setup where each seat is a human or a computer player, with its
   civilization chosen or random;
-- a square map with Civilization's art, or an isometric one with Civilization
-  II's;
+- square, isometric and hex maps, Earth on square and hex grids, and civ.one's
+  own pixel art for each, or Civilization's and Civilization II's art when
+  imported;
+- a 3D map, chosen in Options: terrain with relief, rivers and moving seas,
+  cities that sprawl over their land, Wonders beside them, and animated units;
 - the Modern interface, with a sidebar, city banners, sortable reports, a
   Wonders of the World report and a city screen that can queue what it builds,
   or the Classic one, each with its theme, chosen in Options;
@@ -88,25 +107,60 @@ Around it:
 - difficulty levels, automated settlers and exploration, cheats, release notes
   in the game, and British English.
 
-Not yet: hot-seat and network play (#161–#165), hex maps and more tilesets
-(#86, #56), Civilization II's rules (#1007), and the long tail
-in the [issues](https://github.com/civ-clone/web-renderer/issues). The computer
+Not yet: hot-seat and network play
+([#161](https://github.com/civ-clone/web-renderer/issues/161)–[#165](https://github.com/civ-clone/web-renderer/issues/165);
+play between browsers is being built, not offered yet), fog of war that
+remembers what was last seen
+([#2037](https://github.com/civ-clone/web-renderer/issues/2037)),
+and the long tail in the
+[issues](https://github.com/civ-clone/web-renderer/issues). The computer
 players are simple, and better ones are an ongoing thread of work.
 
 ### Screenshots
 
-![Main menu](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/main-menu.png?raw=true)
-![Game setup: who plays each seat](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/game-setup.png?raw=true)
-![Game setup: the Enhanced rules](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/game-setup-rules.png?raw=true)
-![Game map](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/game-map.png?raw=true)
-![City screen](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/city-screen.png?raw=true)
-![Choosing what a city builds](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/city-build.png?raw=true)
-![City details report (F1)](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/civ-reports.png?raw=true)
-![Wonders of the World report](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/wonders-report.png?raw=true)
-![Adjusting the trade rates](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/adjust-trade-rates.png?raw=true)
-![An isometric map with Civilization II's art](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/isometric-map.png?raw=true)
-![Loading a save: who plays each seat](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/resume-seats.png?raw=true)
-![Civilopedia](https://github.com/civ-clone/civ-clone/blob/master/Screenshots/civilopedia.png?raw=true)
+![The main menu, with a game to continue](https://github.com/civ-clone/.github/blob/master/profile/screenshots/main-menu.jpg?raw=true)
+_The main menu, with a game to continue_
+
+![New game: which game to play](https://github.com/civ-clone/.github/blob/master/profile/screenshots/new-game-picker.jpg?raw=true)
+_New game: which game to play_
+
+![Customising a game: the rules, add-ons such as Religion and Culture, the map and who plays each seat](https://github.com/civ-clone/.github/blob/master/profile/screenshots/new-game-customise-add-ons.png?raw=true)
+_Customising a game: the rules, add-ons such as Religion and Culture, the map and who plays each seat_
+
+![Options: the Art and sound tab](https://github.com/civ-clone/.github/blob/master/profile/screenshots/options-art-and-sound-tab.jpg?raw=true)
+_Options: the Art and sound tab_
+
+![About civ.one: what it's for and how it got here](https://github.com/civ-clone/.github/blob/master/profile/screenshots/about-window.jpg?raw=true)
+_About civ.one: what it's for and how it got here_
+
+![The Romans in the Space Age, with railroads everywhere](https://github.com/civ-clone/.github/blob/master/profile/screenshots/civ1-square-map-civ-art-late-game.png?raw=true)
+_The Romans in the Space Age, with railroads everywhere_
+
+![A city screen: Augusta Taurinorum at size 22, building the SETI Program](https://github.com/civ-clone/.github/blob/master/profile/screenshots/civ1-city-screen.png?raw=true)
+_A city screen: Augusta Taurinorum at size 22, building the SETI Program_
+
+![The Zulus in 1600 CE](https://github.com/civ-clone/.github/blob/master/profile/screenshots/civ2-isometric-map-civ2-art.jpg?raw=true)
+_The Zulus in 1600 CE_
+
+![A hex map late in the game, with each civilization's cultural borders](https://github.com/civ-clone/.github/blob/master/profile/screenshots/hex-map-pixel-art-late-game-borders.png?raw=true)
+_A hex map late in the game, with each civilization's cultural borders_
+
+![Hex Earth, watching five computer players](https://github.com/civ-clone/.github/blob/master/profile/screenshots/hex-earth-whole-map.png?raw=true)
+_Hex Earth, watching five computer players_
+
+![The Vikings' heartland, tilted, with cultural borders](https://github.com/civ-clone/.github/blob/master/profile/screenshots/3d-map-heartland-tilted.jpg?raw=true)
+_The Vikings' heartland, tilted, with cultural borders_
+
+![A hex map in 3D: Tenochtitlan in the Modern Age](https://github.com/civ-clone/.github/blob/master/profile/screenshots/3d-map-hex-late-game-capital.jpg?raw=true)
+_A hex map in 3D: Tenochtitlan in the Modern Age_
+
+![Religion: the pantheon and the religions founded](https://github.com/civ-clone/.github/blob/master/profile/screenshots/addon-religion-window.png?raw=true)
+_Religion: the pantheon and the religions founded_
+
+![Promotions: choosing one for a Spearman](https://github.com/civ-clone/.github/blob/master/profile/screenshots/addon-promotions-choice.png?raw=true)
+_Promotions: choosing one for a Spearman_
+
+The [screenshot gallery](https://github.com/civ-clone/.github/tree/master/profile/screenshots#screenshots) has more, and says which art each map is drawn with.
 
 ## Core concepts
 
@@ -115,9 +169,10 @@ packages expose base classes, interfaces and registries; `base-*` packages
 hold the shared mechanisms and concrete things; `civ1-*` packages register
 Civilization's own rules and content over them. A game is assembled from a
 named set of packages: the renderer's `package.json` lists its sets
-(Civilization, Civilization with the Enhanced rules, and a hidden Civilization
-II one), the worker loads a set's packages when a game starts or loads, and a
-save records the set it was played with.
+(Civilization and Civilization II, each with and without its Enhanced rules),
+the add-ons a game can tick on top are plugins of their own, the worker loads a
+set's packages and the chosen add-ons when a game starts or loads, and a save
+records them.
 
 **Rules.** `Rule`s control every interaction: how yields are counted and
 accumulated, which governments are available, what a unit's attack, defence and

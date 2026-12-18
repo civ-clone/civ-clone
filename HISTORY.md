@@ -1,7 +1,8 @@
 # History
 
 How civ-clone got from an Electron experiment in February 2016 to the game at
-[civ.one](https://civ.one). Written on 9 November 2026 from the git history of
+[civ.one](https://civ.one). Written on 9 November 2026, and brought up to 18
+December, from the git history of
 [`dom111/civ-clone`](https://github.com/dom111/civ-clone) and of the
 repositories in this organisation.
 
@@ -184,10 +185,46 @@ the 6th, and the interface itself became a swappable package on the 8th.
 
 How it looks on 9 November 2026, build `df4ee98`:
 
-![Game map: the Sioux in 1410 CE, turn 292](./Screenshots/history/2026-11-09-map.jpg)
-![City screen: Standing Rock building the Apollo Program](./Screenshots/history/2026-11-09-city.jpg)
-![Title menu](./Screenshots/history/2026-11-09-title.jpg)
-![Loading a save: who plays each seat](./Screenshots/history/2026-11-09-resume.jpg)
+![Game map: the Sioux in 1410 CE, turn 292](https://github.com/civ-clone/civ-clone/blob/6fc9aedc249213084c2a47f09e90a599f5e76218/Screenshots/history/2026-11-09-map.jpg?raw=true)
+![City screen: Standing Rock building the Apollo Program](https://github.com/civ-clone/civ-clone/blob/6fc9aedc249213084c2a47f09e90a599f5e76218/Screenshots/history/2026-11-09-city.jpg?raw=true)
+![Title menu](https://github.com/civ-clone/civ-clone/blob/6fc9aedc249213084c2a47f09e90a599f5e76218/Screenshots/history/2026-11-09-title.jpg?raw=true)
+![Loading a save: who plays each seat](https://github.com/civ-clone/civ-clone/blob/6fc9aedc249213084c2a47f09e90a599f5e76218/Screenshots/history/2026-11-09-resume.jpg?raw=true)
+
+## Mid-November to December 2026: more maps, Civilization II, and add-ons
+
+651 more commits to `web-renderer` between 9 November and 18 December. Roughly
+in order:
+
+- An isometric map drawn with Civilization II's own art (12 November), then
+  Civilization II's rules as a game of their own: combat with hit points and
+  firepower, cities, diplomacy with the Senate, Diplomats and Spies,
+  barbarians, the spaceship and the endgame (14 to 17 November).
+- Art and sound, a library of every set of art and music, in place of Import
+  assets; zooming the map (17 November).
+- Hex maps for every game, and civ.one's own pixel art for the isometric and
+  hex grids, so that Civilization II plays without importing anything (18 to
+  20 November).
+- Civilization's Earth on the hex grid (5 December).
+- A 3D map, chosen in Options (9 December): relief, rivers, moving seas,
+  cities that sprawl over their land, Wonders, animated units and battles, with
+  models under free licences in repositories of their own, crediting every
+  artist.
+- The first add-ons, each a plugin repository a new game can tick under any
+  rules: Religion and Natural Wonders (12 December), Promotions (16 December),
+  Culture and Upgrades (17 December), and Strategic resources (18 December).
+
+The game also gained an About page on its main menu, condensed from this file.
+
+How it looks on 18 December 2026:
+
+![The 3D map: the Vikings' heartland, with cultural borders](https://github.com/civ-clone/.github/blob/14adfa638d214a4ecf565cfb5feff33fabe0d157/profile/screenshots/3d-map-heartland-tilted.jpg?raw=true)
+![A hex map in civ.one's own pixel art](https://github.com/civ-clone/.github/blob/14adfa638d214a4ecf565cfb5feff33fabe0d157/profile/screenshots/hex-map-pixel-art-late-game-borders.png?raw=true)
+![Civilization II's rules on an isometric map, drawn with its art](https://github.com/civ-clone/.github/blob/14adfa638d214a4ecf565cfb5feff33fabe0d157/profile/screenshots/civ2-isometric-map-civ2-art.jpg?raw=true)
+![Religion, one of the add-ons](https://github.com/civ-clone/.github/blob/14adfa638d214a4ecf565cfb5feff33fabe0d157/profile/screenshots/addon-religion-window.png?raw=true)
+
+Current screenshots are in the
+[screenshot gallery](https://github.com/civ-clone/.github/tree/master/profile/screenshots#screenshots),
+which every repository in civ-clone links to.
 
 ## Sources
 
